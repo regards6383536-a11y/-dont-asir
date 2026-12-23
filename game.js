@@ -1,41 +1,4 @@
-const form = document.getElementById('key-form');
-const input = document.getElementById('key-input');
-const feedback = document.getElementById('feedback');
-const levelTwo = document.getElementById('level-two');
-const video = document.getElementById('intro-video');
-const videoPlaceholder = document.getElementById('video-placeholder');
-const emblem = document.querySelector('.emblem-frame img');
-const imagePlaceholder = document.getElementById('image-placeholder');
-
-video.addEventListener('error', () => videoPlaceholder.classList.remove('hidden'));
-video.addEventListener('loadeddata', () => videoPlaceholder.classList.add('hidden'));
-emblem.addEventListener('error', () => imagePlaceholder.style.display = 'flex');
-emblem.addEventListener('load', () => imagePlaceholder.style.display = 'none');
-
-form.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const answer = input.value.trim().toLowerCase().replace(/\s+/g, '');
-  if (answer === 'killedairplane') {
-    feedback.textContent = 'ACCESS GRANTED // TRANSMISSION 002 UNLOCKED';
-    feedback.className = 'feedback ok';
-    levelTwo.classList.remove('hidden');
-    levelTwo.scrollIntoView({behavior:'smooth',block:'start'});
-  } else {
-    feedback.textContent = 'ACCESS DENIED // KEY NOT RECOGNIZED';
-    feedback.className = 'feedback error';
-  }
-});
-
-document.getElementById('level-two-form').addEventListener('submit', (event) => {
-  event.preventDefault();
-  const answer = document.getElementById('level-two-input').value.trim().toLowerCase().replace(/\s+/g,'');
-  const response = document.getElementById('level-two-feedback');
-  if (answer === 'lookundertheclock') {
-    response.textContent = 'LEVEL 02 VERIFIED';
-    response.className = 'feedback ok';
-    document.getElementById('level-three').classList.remove('hidden');
-  } else {
-    response.textContent = 'INCORRECT // TRY AGAIN';
-    response.className = 'feedback error';
-  }
-});
+const form=document.getElementById('key-form'),input=document.getElementById('key-input'),feedback=document.getElementById('feedback'),levelTwo=document.getElementById('level-two');
+form.addEventListener('submit',e=>{e.preventDefault();const answer=input.value.trim().toLowerCase().replace(/\\s+/g,'');if(answer==='killedairplane'){feedback.textContent='ACCESS GRANTED // TRANSMISSION 002 UNLOCKED';feedback.className='feedback ok';levelTwo.classList.remove('hidden');levelTwo.scrollIntoView({behavior:'smooth'});}else{feedback.textContent='ACCESS DENIED // KEY NOT RECOGNIZED';feedback.className='feedback error';}});
+document.getElementById('level-two-form').addEventListener('submit',e=>{e.preventDefault();const answer=document.getElementById('level-two-input').value.trim().toLowerCase().replace(/\\s+/g,'');const out=document.getElementById('level-two-feedback');if(answer==='lookundertheclock'){out.textContent='LEVEL 02 VERIFIED';out.className='feedback ok';document.getElementById('level-three').classList.remove('hidden');}else{out.textContent='INCORRECT // TRY AGAIN';out.className='feedback error';}});
+let audioCtx=null;document.getElementById('play-audio').addEventListener('click',async()=>{const button=document.getElementById('play-audio');try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();await audioCtx.resume();button.textContent='■ TRANSMISSION PLAYING';const duration=9,buffer=audioCtx.createBuffer(1,audioCtx.sampleRate*duration,audioCtx.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++){const t=i/audioCtx.sampleRate;data[i]=(Math.random()*2-1)*(.12+.06*Math.sin(t*17));}const source=audioCtx.createBufferSource();source.buffer=buffer;const filter=audioCtx.createBiquadFilter();filter.type='bandpass';filter.frequency.value=900;const gain=audioCtx.createGain();gain.gain.value=.25;source.connect(filter).connect(gain).connect(audioCtx.destination);source.start();source.onended=()=>button.textContent='▶ PLAY RECORDED SIGNAL';}catch(err){button.textContent='AUDIO UNAVAILABLE';}});
