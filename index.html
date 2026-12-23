@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080909">
+  <meta name="description" content="DON'T ASIR — a 15-stage independent puzzle hunt.">
+  <title>DON'T ASIR // ARCHIVE</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Don't Asir home">D<span>/</span>A</a>
+    <div class="signal"><i></i> SIGNAL DETECTED <span>31.10.2004</span></div>
+    <div class="top-right">ARCHIVE NODE 001</div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">INDEPENDENT PUZZLE HUNT <span>//</span> EST. 2004</p>
+      <h1>DON'T <em>ASIR</em></h1>
+      <p class="subtitle">15 LEVELS. ONE LAST KEY. NOTHING IS WHERE IT SHOULD BE.</p>
+      <div class="rule"><span></span><b>CONNECTION ESTABLISHED</b><span></span></div>
+    </section>
+
+    <section class="terminal" aria-labelledby="terminal-title">
+      <div class="terminal-head">
+        <div><span class="live-dot"></span> REMOTE ACCESS TERMINAL</div>
+        <span id="clock">23:47:16</span>
+      </div>
+      <div class="terminal-body">
+        <p class="muted">SESSION: GUEST // CLEARANCE: NONE</p>
+        <h2 id="terminal-title">IDENTIFICATION REQUIRED</h2>
+        <p class="prompt">Enter the key recovered from transmission <b>DA-001</b>.</p>
+        <form id="key-form" autocomplete="off">
+          <label for="key-input">ACCESS KEY</label>
+          <div class="input-row">
+            <input id="key-input" name="key" type="text" placeholder="_ _ _ _ _ _ _ _" spellcheck="false" autocapitalize="off" required>
+            <button type="submit">UNLOCK <span>↗</span></button>
+          </div>
+        </form>
+        <p id="feedback" class="feedback" role="status" aria-live="polite">AWAITING INPUT...</p>
+        <div class="terminal-foot"><span>ENCRYPTION: UNKNOWN</span><span>TRACE: DISABLED</span></div>
+      </div>
+    </section>
+
+    <section id="level-two" class="level hidden" aria-live="polite">
+      <div class="level-tag">ACCESS GRANTED <span> // LEVEL 02</span></div>
+      <h2>THE SECOND TRANSMISSION</h2>
+      <p class="muted">DA-002 // RECOVERED TEXT FRAGMENT</p>
+      <div class="cipher">ORRN XQGHU WKH FORFN</div>
+      <p>Three positions forward. Reverse the shift. Spaces are preserved.</p>
+      <p class="hint">The next key is a three-word instruction. Enter it below.</p>
+      <form id="level-two-form" autocomplete="off">
+        <label for="level-two-input">LEVEL 02 RESPONSE</label>
+        <div class="input-row">
+          <input id="level-two-input" type="text" placeholder="YOUR ANSWER" spellcheck="false" required>
+          <button type="submit">VERIFY <span>↗</span></button>
+        </div>
+      </form>
+      <p id="level-two-feedback" class="feedback" role="status" aria-live="polite">AWAITING DECRYPTION...</p>
+      <div id="level-three" class="success hidden">
+        <b>LEVEL 02 SOLVED</b>
+        <p>Correct. The archive has recorded your progress. Level 03 will be added in the next transmission.</p>
+      </div>
+    </section>
+
+    <section class="archive">
+      <div class="section-heading"><span>ARCHIVE STATUS</span><span>00 / 15</span></div>
+      <div class="progress"><span id="progress-bar"></span></div>
+      <div class="level-grid" id="level-grid" aria-label="Level status"></div>
+    </section>
+
+    <footer>
+      <span>DON'T ASIR © 2004—2026</span>
+      <span>THIS IS A FICTIONAL PUZZLE PROJECT</span>
+    </footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
